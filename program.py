@@ -1,6 +1,6 @@
 
 def list1():
-    a = [10, 20, 30, 40]
+    a = [10, 20, 30, 90]
     b = [50, 60, 70, 80]
     for x, y in zip(a, b):
         print(x, y)
@@ -104,7 +104,7 @@ def dict3():
     }
     score = 0
     for question, options in questions.items():
-        print("\n", question)
+	print("\n", question)
         for key in ["a", "b", "c", "d"]:
             print(key, ":", options[key])
         print("s : Skip")
@@ -123,6 +123,7 @@ def dict3():
         else:
             print("Invalid choice")
     print("Final score:", score)
+
 
 while True:
     print("\nMAIN MENU")
