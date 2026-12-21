@@ -1,4 +1,4 @@
 FROM python:3.12
 WORKDIR /app
-COPY program.py .
-CMD ["python" , "program.py"]
+COPY class.py .
+CMD ["python" , "class.py"]
