@@ -23,4 +23,4 @@ for emp in employees:
     print("Basic Salary:", emp.basic_salary)
     print("HRA:", emp.calculate_hra())
     print("DA:", emp.calculate_da())
-    print("Gross Salary:", emp.calculate_gross_salary())
+    print("Gross Salary is:", emp.calculate_gross_salary())
