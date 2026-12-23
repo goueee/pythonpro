@@ -1,28 +1,14 @@
+class Employee:
+    def __init__(self,emp_id,name,basic_salary):
+        self.emp_id=emp_id
+        self.name=name
+        self.basic_salary=basic_salary
 
-def employee_report(name,*skills,**details):
-    print("\nEmployee Name:",name)
-    print("Technical Skills:")
-    for skill in skills:
-        print("-",skill)
-    print("Additional Information:")
-    for key,value in details.items():
-        print(key,":",value)
+    def calculate_hra(self):
+        return self.basic_salary*0.20
 
+    def calculate_da(self):
+        return self.basic_salary*0.10
 
-name=input("Enter employee name: ")
-n=int(input("Enter number of skills: "))
-skills=[]
-
-for i in range(n):
-    skill=input("Enter skill: ")
-    skills.append(skill)
-
-details={}
-m=int(input("Enter number of additional details: "))
-
-for i in range(m):
-    key=input("Enter detail name: ")
-    value=input("Enter detail value: ")
-    details[key]=value
-
-employee_report(name,*skills,**details)
+    def calculate_gross_salary(self):
+        return self.basic_salary+self.calculate_hra()+self.calculate_da()
