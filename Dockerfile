@@ -1,4 +1,4 @@
 FROM python:3.12
 WORKDIR /app
-COPY student.py .
-CMD ["python" , "student.py"]
+COPY error.py .
+CMD ["python" , "error.py"]
