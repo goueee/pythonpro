@@ -1,37 +1,42 @@
 class NotEligibleError(Exception):
-    pass
+    def __init__(self,message):
+        super().__init__(message)
 
 class WeakPasswordError(Exception):
-    pass
+    def __init__(self,message):
+        super().__init__(message)
 
 class ProductNotAvailableError(Exception):
-    pass
+    def __init__(self,message):
+        super().__init__(message)
 
 class InsufficientStockError(Exception):
-    pass
+    def __init__(self,message):
+        super().__init__(message)
 
 class InvalidQuantityError(Exception):
-    pass
+    def __init__(self,message):
+        super().__init__(message)
 
 def check_age():
     try:
         age=int(input("Enter your age: "))
         if age<18:
-            raise NotEligibleError
+            raise NotEligibleError("Age must be 18 or above.")
         print("You are eligible.")
-    except NotEligibleError:
-        print("Not eligible! Age must be 18 or above.")
+    except NotEligibleError as e:
+        print(e)
     except ValueError:
         print("Please enter a valid age.")
 
 def check_password():
-    password=input("Enter your password: ")
     try:
+        password=input("Enter your password: ")
         if len(password)<8:
-            raise WeakPasswordError
+            raise WeakPasswordError("Password must contain at least 8 characters.")
         print("Strong password.")
-    except WeakPasswordError:
-        print("Weak password! Password must contain at least 8 characters.")
+    except WeakPasswordError as e:
+        print(e)
 
 def shopping_cart():
     products={"Laptop":5,"Phone":10,"Headphones":0}
@@ -39,21 +44,21 @@ def shopping_cart():
     try:
         product=input("Enter product name: ")
         if product not in products:
-            raise ProductNotAvailableError
+            raise ProductNotAvailableError("Product is not available.")
         quantity=int(input("Enter quantity: "))
         if quantity<=0:
-            raise InvalidQuantityError
+            raise InvalidQuantityError("Enter a positive quantity.")
         if quantity>products[product]:
-            raise InsufficientStockError
+            raise InsufficientStockError("Insufficient stock!")
         products[product]-=quantity
         print("Product added to cart successfully.")
         print("Remaining stock:",products[product])
-    except ProductNotAvailableError:
-        print("Product is not available.")
-    except InsufficientStockError:
-        print("Insufficient stock!")
-    except InvalidQuantityError:
-        print("Invalid quantity! Enter a positive number.")
+    except ProductNotAvailableError as e:
+        print(e)
+    except InsufficientStockError as e:
+        print(e)
+    except InvalidQuantityError as e:
+        print(e)
     except ValueError:
         print("Please enter a valid quantity.")
 
